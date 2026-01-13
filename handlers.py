@@ -7,8 +7,6 @@ from utils import load_users, save_users, process_user, calc_burned_calories, no
 from api import get_food_calories
 from states import Form, Food
 
-import numpy as np
-
 dp = Dispatcher()
 
 # команда start
@@ -106,7 +104,7 @@ async def process_city(message: Message, state: FSMContext):
     response = f"""
     ✅ Профиль сохранён!
     Город: {city}
-    Температура сейчас: {np.round(current_temp, 2)}°C
+    Температура сейчас: {round(current_temp, 2)}°C
     
     🎯 Нормы на день:
     - Вода: {int(user_info[user_id]['water_goal'])} мл
@@ -314,7 +312,7 @@ async def process_food(message: Message, state: FSMContext):
     users[user_id] = user_data
     save_users(users)
 
-    await message.answer(f'Записано: {np.round(total_calories, 1)} ккал')
+    await message.answer(f'Записано: {round(total_calories, 1)} ккал')
     await state.clear()
 
 @dp.message(Command('check_progress'))
@@ -335,14 +333,14 @@ async def check_progress(message: Message):
     response = f"""
     📊 Прогресс:
         Вода:
-        - Выпито: {np.round(data['logged_water'], 1)} мл из {np.round(data['water_goal'], 1)} мл.
-        - Осталось: {np.round(water_left, 21)} мл.
+        - Выпито: {round(data['logged_water'], 1)} мл из {round(data['water_goal'], 1)} мл.
+        - Осталось: {round(water_left, 21)} мл.
 
         Калории:
-        - Потреблено: {np.round(data['logged_calories'], 1)} ккал из {np.round(data['calorie_goal'], 1)} ккал.
-        - Сожжено: {np.round(data['burned_calories'], 1)} ккал.
-        - Баланс: {np.round(net_cal, 1)} ккал.
-        - Осталось до цели: {np.round(cal_left, 2)} ккал.
+        - Потреблено: {round(data['logged_calories'], 1)} ккал из {round(data['calorie_goal'], 1)} ккал.
+        - Сожжено: {round(data['burned_calories'], 1)} ккал.
+        - Баланс: {round(net_cal, 1)} ккал.
+        - Осталось до цели: {round(cal_left, 2)} ккал.
     """
 
     await message.reply(response)
@@ -386,7 +384,7 @@ async def update_daily_goals(message: Message):
     response = f"""
     ✅ Цели пересчитаны!
     Город: {city}
-    Температура сейчас: {np.round(current_temp, 2)}°C
+    Температура сейчас: {round(current_temp, 2)}°C
 
     🎯 Новые нормы на день:
     - Вода: {int(user_info[user_id]['water_goal'])} мл

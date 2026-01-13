@@ -11,7 +11,7 @@ async def get_food_calories(product_name: str, url: str = FOOD_URL):
 
     async with aiohttp.ClientSession() as session:
         try:
-            async with session.get(url, params=params, timeout=10) as response:
+            async with session.get(url, params=params, timeout=40) as response:
             
                 if response.status != 200:
                     print(f"OpenFoodFacts API error: {response.status}")
@@ -53,7 +53,7 @@ async def get_temp(city: str, api_key: str = WEATHER_TOKEN, url: str = WEATHER_U
 
     async with aiohttp.ClientSession() as session:
         try:
-            async with session.get(url, params=params, timeout=10) as response:
+            async with session.get(url, params=params, timeout=40) as response:
                 if response.status == 200:
                     city_data = await response.json()
                     try:
